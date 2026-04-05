@@ -17,13 +17,10 @@ main:
   devices := bus.scan
   print "I2C devices found: $(devices.map: | a/int | "0x$(%02x a)")"
 
-  address/int := ?
-  if devices.contains St7567.I2C-ADDRESS:
-    address = St7567.I2C-ADDRESS
-  else if devices.contains St7567.I2C-ADDRESS-ALT:
-    address = St7567.I2C-ADDRESS-ALT
-  else:
-    throw "No ST7567 found on the bus"
+  // The ST7567S may sit at any of 0x3c..0x3f depending on the SA0/SA1 pins.
+  candidates := devices.filter: St7567.I2C-ADDRESS <= it <= St7567.I2C-ADDRESS + 3
+  if candidates.is-empty: throw "No ST7567 found on the bus"
+  address := candidates.first
   print "Using ST7567 at 0x$(%02x address)"
 
   driver := St7567 (bus.device address)

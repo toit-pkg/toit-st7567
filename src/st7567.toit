@@ -17,10 +17,16 @@ Four 7-bit I2C addresses are reserved for the ST7567S (0x3c, 0x3d, 0x3e,
 
 See https://www.buydisplay.com/download/ic/ST7567S.pdf for the datasheet.
 */
+
+/** Black-and-white driver for an ST7567 LCD connected over I2C. */
 class St7567 extends AbstractDriver:
-  /** The four possible I2C slave addresses of the ST7567S. */
-  static I2C-ADDRESS     ::= 0x3f
-  static I2C-ADDRESS-ALT ::= 0x3e
+  /**
+  The base I2C slave address of the ST7567S.
+
+  The chip supports four addresses, 0x3c..0x3f
+    ($I2C-ADDRESS + 0..3), selected by the SA0/SA1 pins on the module.
+  */
+  static I2C-ADDRESS ::= 0x3c
 
   static CO-COMMAND_ ::= 0x00
   static CO-DATA_    ::= 0x40

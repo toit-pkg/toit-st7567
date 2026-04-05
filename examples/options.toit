@@ -2,16 +2,18 @@
 // Use of this source code is governed by a Zero-Clause BSD license that can
 // be found in the EXAMPLES_LICENSE file.
 
-// Cycles through the St7567 constructor options (column-offset, contrast,
-// inverse) to demonstrate the visible effect of each. Each setting is held
-// for one second before moving on.
-
 import gpio
 import i2c
 import pixel-display show *
 import pixel-display.two-color show BLACK WHITE
 import font show Font
 import st7567 show St7567
+
+/**
+Cycles through the St7567 constructor options (column-offset, contrast,
+  inverse) to demonstrate the visible effect of each. Each setting is held
+  for one second before moving on.
+*/
 
 SANS ::= Font.get "sans10"
 
@@ -36,9 +38,9 @@ show device/i2c.Device title/string value/string
 
 main:
   bus := i2c.Bus --sda=(gpio.Pin 32) --scl=(gpio.Pin 33) --frequency=400_000
-  if not bus.scan.contains St7567.I2C-ADDRESS:
-    throw "No ST7567 at 0x$(%02x St7567.I2C-ADDRESS)"
-  device := bus.device St7567.I2C-ADDRESS
+  candidates := bus.scan.filter: St7567.I2C-ADDRESS <= it <= St7567.I2C-ADDRESS + 3
+  if candidates.is-empty: throw "No ST7567 on the bus"
+  device := bus.device candidates.first
 
   // column-offset: 0, 2, 4.
   [0, 2, 4].do: | offset/int |
