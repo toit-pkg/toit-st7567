@@ -1,0 +1,6 @@
+dependencies:
+  pixel_display:
+    url: github.com/toitware/toit-pixel-display
+    version: ^2.11.0
+  st7567:
+    path: ..

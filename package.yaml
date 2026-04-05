@@ -1,0 +1,8 @@
+name: st7567
+description: Driver for the ST7567 monochrome LCD display.
+environment:
+  sdk: ^2.0.0-alpha.191
+dependencies:
+  pixel_display:
+    url: github.com/toitware/toit-pixel-display
+    version: ^2.1.0
