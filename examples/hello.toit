@@ -2,7 +2,6 @@
 // Use of this source code is governed by a Zero-Clause BSD license that can
 // be found in the EXAMPLES_LICENSE file.
 
-import gpio
 import i2c
 import pixel-display show *
 import pixel-display.two-color show BLACK WHITE
@@ -10,9 +9,7 @@ import font show Font
 import st7567 show St7567
 
 main:
-  sda := gpio.Pin 32
-  scl := gpio.Pin 33
-  bus := i2c.Bus --sda=sda --scl=scl --frequency=400_000
+  bus := i2c.Bus --sda=32 --scl=33 --frequency=400_000
 
   devices := bus.scan
   print "I2C devices found: $(devices.map: | a/int | "0x$(%02x a)")"

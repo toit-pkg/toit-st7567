@@ -2,7 +2,6 @@
 // Use of this source code is governed by a Zero-Clause BSD license that can
 // be found in the EXAMPLES_LICENSE file.
 
-import gpio
 import i2c
 import pixel-display show *
 import pixel-display.two-color show BLACK WHITE
@@ -37,7 +36,7 @@ show device/i2c.Device title/string value/string
   sleep --ms=1000
 
 main:
-  bus := i2c.Bus --sda=(gpio.Pin 32) --scl=(gpio.Pin 33) --frequency=400_000
+  bus := i2c.Bus --sda=32 --scl=33 --frequency=400_000
   candidates := bus.scan.filter: St7567.I2C-ADDRESS <= it <= St7567.I2C-ADDRESS + 3
   if candidates.is-empty: throw "No ST7567 on the bus"
   device := bus.device candidates.first
